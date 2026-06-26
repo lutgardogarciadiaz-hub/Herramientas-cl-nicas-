@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valoración de sospecha de Placenta Acreta (PAS)</title>
+<style>
+  :root{
+    --ink:#13201a;
+    --ink-soft:#45554c;
+    --line:#d3ddd5;
+    --line-soft:#e7ede9;
+    --paper:#f4f7f4;
+    --card:#ffffff;
+    --accent:#008c44;        /* verde corporativo SAS · Pantone 356 */
+    --accent-deep:#006130;   /* verde institucional oscuro */
+    --amber:#b8762a;
+    --red:#a4322c;
+    --green:#008c44;
+    --chip:#e7f1ea;
+    --focus:#008c44;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+
+  /* ---- Cabecera ---- */
+  header.masthead{
+    border-bottom:2px solid var(--accent-deep);
+    padding-bottom:18px;margin-bottom:8px;
+  }
+  .org{display:flex;align-items:center;gap:13px;margin-bottom:18px;
+    padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+  .org-mark{
+    flex:none;width:46px;height:46px;border-radius:8px;background:var(--accent);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",ui-monospace,monospace;font-weight:700;font-size:15px;letter-spacing:.04em;
+  }
+  .org-text{display:flex;flex-direction:column;gap:2px;line-height:1.3}
+  .org-line1{font-size:12.5px;font-weight:600;color:var(--accent-deep);letter-spacing:.01em}
+  .org-line2{font-size:12px;color:var(--ink-soft)}
+  @media(max-width:520px){
+    .org-line1{font-size:11.5px}.org-line2{font-size:11px}
+    .org-mark{width:40px;height:40px;font-size:13px}
+  }
+  .eyebrow{
+    font-family:"SF Mono",ui-monospace,"Roboto Mono",Menlo,monospace;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent-deep);margin:0 0 10px;
+  }
+  h1{
+    font-size:clamp(26px,4.4vw,40px);line-height:1.08;margin:0;font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .subtitle{color:var(--ink-soft);margin:10px 0 0;font-size:15px;max-width:60ch}
+
+  /* ---- Layout ---- */
+  .grid{display:grid;grid-template-columns:1fr 340px;gap:28px;margin-top:28px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+
+  section.block{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 20px 6px;margin-bottom:22px;
+  }
+  .block-head{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+  .num{
+    font-family:"SF Mono",ui-monospace,monospace;font-size:12px;color:#fff;
+    background:var(--accent-deep);border-radius:5px;padding:3px 8px;letter-spacing:.04em;
+    position:relative;top:-2px;
+  }
+  h2{font-size:18px;margin:0;font-weight:600;letter-spacing:-.01em}
+  .block-note{font-size:13px;color:var(--ink-soft);margin:6px 0 16px}
+
+  /* ---- Campos ---- */
+  .field{padding:14px 0;border-top:1px solid var(--line-soft)}
+  .field:first-of-type{border-top:none}
+  .field > label.q{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+  .field .help{font-size:12.5px;color:var(--ink-soft);margin:0 0 10px}
+  .pts-tag{
+    font-family:"SF Mono",ui-monospace,monospace;font-size:11px;color:var(--accent-deep);
+    background:var(--chip);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap;
+  }
+
+  input[type=text],input[type=number],textarea,select{
+    font-family:inherit;font-size:15px;color:var(--ink);
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff;
+  }
+  textarea{resize:vertical;min-height:54px;line-height:1.45}
+  input:focus,textarea:focus,select:focus,.opt:focus-within{
+    outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+  /* radios segmentados */
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;flex:1 1 auto;min-width:88px}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt span{
+    display:block;text-align:center;padding:9px 10px;border:1px solid var(--line);
+    border-radius:7px;font-size:14px;cursor:pointer;background:#fff;transition:.12s;
+  }
+  .opt input:checked + span{
+    background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+  }
+  .opt span small{display:block;font-size:11px;opacity:.85;font-weight:400;margin-top:1px;
+    font-family:"SF Mono",ui-monospace,monospace}
+  .opt input:checked + span small{opacity:.9}
+
+  /* checkboxes descriptores */
+  .checks{display:grid;gap:9px}
+  .chk{display:flex;gap:11px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line-soft);
+    border-radius:7px;cursor:pointer;background:#fbfcfb}
+  .chk:hover{border-color:var(--line)}
+  .chk input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+  .chk .ct{font-size:14px}
+  .chk .ct b{font-weight:600}
+  .chk .ct em{font-style:normal;color:var(--ink-soft);font-size:12.5px;display:block;margin-top:1px}
+
+  /* ---- Panel resultado (sticky) ---- */
+  aside{position:sticky;top:20px}
+  .result{
+    background:var(--accent-deep);color:#eef5f2;border-radius:12px;padding:22px 20px;
+    border:1px solid var(--accent-deep);
+  }
+  .result h3{margin:0 0 2px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    font-family:"SF Mono",ui-monospace,monospace;font-weight:500;color:#bfe0d6}
+  .pai-score{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+  .pai-score .big{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .pai-score .den{font-size:18px;color:#bfe0d6}
+  .prob-line{font-size:14px;color:#d7e9e3;margin:0 0 16px}
+  .prob-line b{color:#fff;font-size:16px}
+
+  .meter{height:9px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;margin:14px 0 6px}
+  .meter > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fc9a8,#f0c46b,#e08a5a,#d6655c);
+    transition:width .35s ease}
+  .scale{display:flex;justify-content:space-between;font-size:10.5px;color:#bfe0d6;
+    font-family:"SF Mono",ui-monospace,monospace;margin-bottom:18px}
+
+  .verdict{border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+  .verdict .badge{
+    display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;
+    letter-spacing:.02em;margin-bottom:8px;
+  }
+  .badge.low{background:#dff2e6;color:#1d5b32}
+  .badge.mod{background:#fbeccb;color:#7a4d12}
+  .badge.high{background:#f7d9d6;color:#7d211c}
+  .verdict p{margin:0;font-size:13.5px;color:#e4f0eb;line-height:1.5}
+
+  .desc-count{margin-top:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:13px;
+    font-size:12.5px;color:#cfe5dd}
+  .desc-count b{color:#fff}
+
+  .actions{display:flex;gap:9px;margin-top:18px}
+  .btn{
+    flex:1;font-family:inherit;font-size:13.5px;font-weight:600;padding:10px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;
+  }
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.solid{background:#fff;color:var(--accent-deep);border-color:#fff}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  .disclaimer{font-size:11.5px;color:var(--ink-soft);margin-top:16px;line-height:1.5;
+    border:1px dashed var(--line);border-radius:8px;padding:11px 13px;background:#fcfdfb}
+
+  details.refs{margin-top:14px;font-size:12.5px;color:var(--ink-soft)}
+  details.refs summary{cursor:pointer;font-weight:600;color:var(--accent-deep)}
+  details.refs li{margin:5px 0}
+
+  @media print{
+    aside{position:static}
+    .actions,.btn{display:none}
+    body{background:#fff}
+    .org-mark{background:#006130 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h3,.prob-line,.scale,.verdict p,.desc-count{color:#000}
+    .pai-score .den{color:#333}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="org">
+      <div class="org-mark" aria-hidden="true">SAS</div>
+      <div class="org-text">
+        <span class="org-line1">Servicio Andaluz de Salud · Hospital Universitario Virgen del Rocío</span>
+        <span class="org-line2">Unidad de Medicina Fetal y Diagnóstico Genético — UGC Medicina Maternofetal, Genética y Reproducción</span>
+      </div>
+    </div>
+    <p class="eyebrow">Apoyo a la decisión clínica</p>
+    <h1>Valoración de sospecha de espectro placenta acreta</h1>
+    <p class="subtitle">Registro estructurado de historia clínica y hallazgos ecográficos / Doppler, con cálculo del <b>Placenta Accreta Index</b> (Rac &amp; Dashe, 2015) y revisión de los descriptores estandarizados del consenso europeo (Collins / FIGO).</p>
+  </header>
+
+  <div class="grid">
+    <main>
+      <!-- IDENTIFICACIÓN -->
+      <section class="block">
+        <div class="block-head"><span class="num">00</span><h2>Filiación y contexto</h2></div>
+        <p class="block-note">Solo para identificar el informe. No interviene en el cálculo.</p>
+        <div class="field">
+          <div class="row2">
+            <div><label class="q" for="id">Identificador / NHC</label><input type="text" id="id" placeholder="Iniciales o nº de historia"></div>
+            <div><label class="q" for="ega">Edad gestacional</label><input type="text" id="ega" placeholder="ej. 28+3"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="row2">
+            <div><label class="q" for="fecha">Fecha de exploración</label><input type="text" id="fecha" placeholder="dd/mm/aaaa"></div>
+            <div><label class="q" for="explorador">Explorador</label><input type="text" id="explorador" placeholder="Profesional"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAI -->
+      <section class="block">
+        <div class="block-head"><span class="num">A</span><h2>Placenta Accreta Index (PAI)</h2></div>
+        <p class="block-note">Modelo validado para gestantes con placenta previa / inserción baja y antecedente de cesárea. Cada parámetro aporta una puntuación ponderada; la suma (0–9) estima la probabilidad de invasión.</p>
+
+        <!-- cesáreas -->
+        <div class="field" data-pai="cesareas">
+          <label class="q">Cesáreas previas <span class="pts-tag">0 / 1 / 3 pts</span></label>
+          <p class="help">Nº de cesáreas anteriores.</p>
+          <div class="opts" role="radiogroup" aria-label="Cesáreas previas">
+            <label class="opt"><input type="radio" name="cesareas" value="0"><span>0–1<small>0 pts</small></span></label>
+            <label class="opt"><input type="radio" name="cesareas" value="1"><span>2<small>1 pt</small></span></label>
+            <label class="opt"><input type="radio" name="cesareas" value="3"><span>≥3<small>3 pts</small></span></label>
+          </div>
+        </div>
+
+        <!-- previa anterior -->
+        <div class="field" data-pai="previa">
+          <label class="q">Placenta previa anterior <span class="pts-tag">0 / 1 pt</span></label>
+          <p class="help">Placenta de localización anterior cubriendo o sobre la cicatriz.</p>
+          <div class="opts" role="radiogroup" aria-label="Placenta previa anterior">
+            <label class="opt"><input type="radio" name="previa" value="0"><span>No<small>0 pts</small></span></label>
+            <label class="opt"><input type="radio" name="previa" value="1"><span>Sí<small>1 pt</small></span></label>
+          </div>
+        </div>
+
+        <!-- lagunas -->
+        <div class="field" data-pai="lagunas">
+          <label class="q">Lagunas placentarias <span class="pts-tag">0 / 1 / 3.5 pts</span></label>
+          <p class="help">Graduación de Finberg/Williams. Grado 2: 4–6 lagunas. Grado 3: numerosas, grandes, bizarras ("queso suizo").</p>
+          <div class="opts" role="radiogroup" aria-label="Lagunas placentarias">
+            <label class="opt"><input type="radio" name="lagunas" value="0"><span>Grado 0–1<small>0 pts</small></span></label>
+            <label class="opt"><input type="radio" name="lagunas" value="1"><span>Grado 2<small>1 pt</small></span></label>
+            <label class="opt"><input type="radio" name="lagunas" value="3.5"><span>Grado 3<small>3.5 pts</small></span></label>
+          </div>
+        </div>
+
+        <!-- miometrio -->
+        <div class="field" data-pai="miometrio">
+          <label class="q">Espesor miometrial sagital mínimo <span class="pts-tag">0 / 0.25 / 0.5 / 1 pt</span></label>
+          <p class="help">Menor grosor del miometrio retroplacentario en plano sagital.</p>
+          <div class="opts" role="radiogroup" aria-label="Espesor miometrial">
+            <label class="opt"><input type="radio" name="miometrio" value="0"><span>&gt;5 mm<small>0 pts</small></span></label>
+            <label class="opt"><input type="radio" name="miometrio" value="0.25"><span>&gt;3–5 mm<small>0.25</small></span></label>
+            <label class="opt"><input type="radio" name="miometrio" value="0.5"><span>&gt;1–3 mm<small>0.5</small></span></label>
+            <label class="opt"><input type="radio" name="miometrio" value="1"><span>≤1 mm<small>1 pt</small></span></label>
+          </div>
+        </div>
+
+        <!-- vasos puente -->
+        <div class="field" data-pai="puente">
+          <label class="q">Vasos puente (bridging vessels) <span class="pts-tag">0 / 0.5 pts</span></label>
+          <p class="help">Vasos que cruzan del miometrio a la serosa/vejiga en Doppler color.</p>
+          <div class="opts" role="radiogroup" aria-label="Vasos puente">
+            <label class="opt"><input type="radio" name="puente" value="0"><span>Ausentes<small>0 pts</small></span></label>
+            <label class="opt"><input type="radio" name="puente" value="0.5"><span>Presentes<small>0.5 pts</small></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESCRIPTORES EUROPEOS -->
+      <section class="block">
+        <div class="block-head"><span class="num">B</span><h2>Descriptores estandarizados (consenso europeo / FIGO)</h2></div>
+        <p class="block-note">Marque los signos presentes. Sirven para describir el caso de forma homogénea y reforzar la sospecha; no se incorporan al PAI numérico.</p>
+
+        <p class="help" style="margin-bottom:8px;font-weight:600;color:var(--accent-deep)">Escala de grises (2D)</p>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" class="desc" name="d_lagunas"><span class="ct"><b>Lagunas placentarias</b><em>Espacios sonolúcidos múltiples, "queso suizo"</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_clear"><span class="ct"><b>Pérdida de la zona clara retroplacentaria</b><em>Desaparición de la interfaz hipoecoica normal</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_miom"><span class="ct"><b>Adelgazamiento miometrial</b><em>Miometrio retroplacentario &lt;1 mm</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_bladder"><span class="ct"><b>Interrupción de la línea serosa–vejiga</b><em>Pérdida de la línea hiperecoica vesical ("dot-and-dash")</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_bulge"><span class="ct"><b>Abombamiento placentario (bulging)</b><em>Protrusión de la placenta hacia la vejiga</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_exo"><span class="ct"><b>Tejido placentario exofítico</b><em>Tejido que rebasa la serosa uterina</em></span></label>
+        </div>
+
+        <p class="help" style="margin:16px 0 8px;font-weight:600;color:var(--accent-deep)">Doppler color / power</p>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" class="desc" name="d_hyper"><span class="ct"><b>Hipervascularización uterovesical / subplacentaria</b><em>Flujo abundante en la interfaz serosa-vejiga</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_bridge"><span class="ct"><b>Vasos puente (bridging vessels)</b><em>Vasos miometrio → vejiga</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_lacflow"><span class="ct"><b>Flujo lacunar turbulento</b><em>Alta velocidad en las lagunas</em></span></label>
+          <label class="chk"><input type="checkbox" class="desc" name="d_chaos"><span class="ct"><b>Vascularización caótica (3D power)</b><em>Vasos confluentes en unión serosa-vejiga</em></span></label>
+        </div>
+      </section>
+
+      <!-- NOTAS -->
+      <section class="block">
+        <div class="block-head"><span class="num">C</span><h2>Factores adicionales y notas</h2></div>
+        <p class="block-note">Contexto no contemplado en el índice (FIV, miomectomía, legrados, edad, ubicación cervical, etc.).</p>
+        <div class="field" style="border-top:none">
+          <textarea id="notas" placeholder="Antecedentes relevantes, impresión del explorador, plan propuesto…"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <!-- RESULTADO -->
+    <aside>
+      <div class="result">
+        <h3>Placenta Accreta Index</h3>
+        <div class="pai-score"><span class="big" id="paiVal">—</span><span class="den">/ 9</span></div>
+        <p class="prob-line">Probabilidad estimada de invasión: <b id="probVal">—</b></p>
+
+        <div class="meter"><i id="meterFill"></i></div>
+        <div class="scale"><span>0</span><span>2%</span><span>50%</span><span>96%</span><span>9</span></div>
+
+        <div class="verdict">
+          <span class="badge low" id="badge">Sin valorar</span>
+          <p id="verdictText">Complete los cinco parámetros del índice para obtener la estimación.</p>
+        </div>
+
+        <div class="desc-count">
+          Descriptores presentes: <b id="descCount">0</b> / 10
+          <span id="descBreak" style="display:block;margin-top:3px"></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn solid" id="printBtn">Imprimir informe</button>
+          <button class="btn" id="resetBtn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Herramienta de apoyo. El PAI se validó en gestantes con placenta previa / inserción baja y cesárea previa; fuera de ese contexto interpretar con cautela. No sustituye el juicio clínico ni el diagnóstico histológico. La confirmación de PAS exige valoración multidisciplinar en centro de referencia.
+      </div>
+
+      <details class="refs">
+        <summary>Referencias y umbrales</summary>
+        <ul>
+          <li>Rac MWF, Dashe JS, et al. <i>Ultrasound predictors of placental invasion: the Placenta Accreta Index.</i> Am J Obstet Gynecol 2015;212:343.e1-7.</li>
+          <li>Collins SL, et al. <i>Standardized ultrasound descriptors of AIP.</i> UOG 2016;47:271-5.</li>
+          <li>Probabilidades por puntuación: escala 0→2% … 9→96% (interpolación logística del modelo original).</li>
+          <li>Umbrales orientativos: PAI &gt;2 = cribado positivo; ≥4 riesgo moderado-alto; ≥6 riesgo alto.</li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Probabilidades aproximadas por puntuación PAI (modelo logístico Rac 2015: 0→2%, 9→96%)
+  var PROB = {0:2,1:4,2:6,3:11,4:25,5:50,6:75,7:89,8:94,9:96};
+
+  function probFor(score){
+    var lo=Math.floor(score), hi=Math.ceil(score);
+    if(lo===hi) return PROB[lo];
+    var frac=score-lo;
+    return Math.round(PROB[lo]+(PROB[hi]-PROB[lo])*frac);
+  }
+
+  var paiGroups=['cesareas','previa','lagunas','miometrio','puente'];
+
+  function getVal(name){
+    var el=document.querySelector('input[name="'+name+'"]:checked');
+    return el?parseFloat(el.value):null;
+  }
+
+  function compute(){
+    var sum=0, answered=0;
+    paiGroups.forEach(function(g){
+      var v=getVal(g);
+      if(v!==null){sum+=v;answered++;}
+    });
+    var complete = answered===paiGroups.length;
+    // redondeo a 0.25 para presentación
+    var shown = Math.round(sum*100)/100;
+
+    var paiEl=document.getElementById('paiVal');
+    var probEl=document.getElementById('probVal');
+    var fill=document.getElementById('meterFill');
+    var badge=document.getElementById('badge');
+    var vtext=document.getElementById('verdictText');
+
+    if(answered===0){
+      paiEl.textContent='—'; probEl.textContent='—';
+      fill.style.width='0%';
+      badge.className='badge low'; badge.textContent='Sin valorar';
+      vtext.textContent='Complete los cinco parámetros del índice para obtener la estimación.';
+    } else {
+      paiEl.textContent = (shown % 1 === 0)? shown : shown.toFixed(2).replace(/0$/,'');
+      var p=probFor(sum);
+      probEl.textContent = p+'%' + (complete? '' : ' (parcial)');
+      fill.style.width = Math.min(100,(sum/9)*100)+'%';
+
+      if(sum>=6){
+        badge.className='badge high'; badge.textContent='Riesgo alto';
+        vtext.textContent='Alta probabilidad de invasión placentaria. Derivación a unidad de referencia y planificación multidisciplinar del parto (cesárea-histerectomía / abordaje conservador según caso).';
+      } else if(sum>=4){
+        badge.className='badge mod'; badge.textContent='Riesgo moderado-alto';
+        vtext.textContent='Sospecha relevante. Conviene confirmación por explorador experto, valorar RM si dudas de percretismo y planificación anticipada del parto.';
+      } else if(sum>2){
+        badge.className='badge mod'; badge.textContent='Cribado positivo';
+        vtext.textContent='Por encima del umbral de cribado (PAI >2). Reevaluación dirigida y seguimiento; correlacionar con descriptores marcados.';
+      } else {
+        badge.className='badge low'; badge.textContent='Riesgo bajo';
+        vtext.textContent='Probabilidad baja según el índice. Mantener vigilancia habitual; reevaluar si aparecen nuevos signos.' + (complete?'':' Faltan parámetros por completar.');
+      }
+    }
+
+    // descriptores
+    var checks=document.querySelectorAll('.desc');
+    var n=0, gray=0, dopp=0;
+    var grayNames=['d_lagunas','d_clear','d_miom','d_bladder','d_bulge','d_exo'];
+    checks.forEach(function(c){
+      if(c.checked){n++; if(grayNames.indexOf(c.name)>=0) gray++; else dopp++;}
+    });
+    document.getElementById('descCount').textContent=n;
+    var br=document.getElementById('descBreak');
+    br.textContent = n? ('2D: '+gray+' · Doppler: '+dopp) : '';
+  }
+
+  document.addEventListener('change', function(e){
+    if(e.target.matches('input[type=radio], .desc')) compute();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
+    document.querySelectorAll('.desc').forEach(function(c){c.checked=false;});
+    document.querySelectorAll('input[type=text], textarea').forEach(function(t){t.value='';});
+    compute();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){window.print();});
+
+  compute();
+})();
+</script>
+</body>
+</html>
